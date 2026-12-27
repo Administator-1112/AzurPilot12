@@ -1,0 +1,30 @@
+2026-12-27 17:02:13.979 | INFO | [大世界-货币耗时] OCR=0.760s，黄币记录=0.003s
+2026-12-27 17:02:13.981 | INFO | [大世界-行动力] 复用行动力下界，不等待截图与识别，距实测 204.2s
+2026-12-27 17:02:13.984 | INFO | [大世界下次重置] 2027-01-01 00:00:00
+2026-12-27 17:02:13.987 | INFO | [重置剩余自然天数] 5
+2026-12-27 17:02:13.989 | INFO | [大世界-月末清理] 清理天数=3, 重置剩余=5, 月末清理未启用
+2026-12-27 17:02:13.991 | INFO | [大世界-智能调度] 黄币: 293245, 保留值: 30000
+2026-12-27 17:02:13.994 | INFO | [大世界-智能调度] 总行动力: 5871, CL1保留: 200, 补黄币保留: 3000
+2026-12-27 17:02:13.997 | INFO | [大世界-智能调度] 黄币充足 (293245 >= 30000)，执行侵蚀1练级
+2026-12-27 17:02:14.000 | INFO | [大世界-智能调度] 执行一轮侵蚀 1 练级
+2026-12-27 17:02:14.004 | INFO | [配置] 绑定任务 ['General', 'Alas', 'OpsiGeneral', 'OpsiHazard1Leveling', 'RunParams']
+2026-12-27 17:02:14.007 | INFO | [配置] 绑定任务 ['General', 'Alas', 'OpsiGeneral', 'OpsiScheduling', 'RunParams']
+2026-12-27 17:02:14.010 | INFO | [配置] 绑定任务 ['General', 'Alas', 'OpsiGeneral', 'OpsiHazard1Leveling', 'RunParams']
+2026-12-27 17:02:14.013 | INFO | [大世界-侵蚀1练级] 余烬信标未收集满，暂时忽略行动力限制
+2026-12-27 17:02:14.016 | INFO | [OS_ACTION_POINT_PRESERVE] 0
+2026-12-27 17:02:14.626 | INFO | [大世界-地图操作] 地图名称已处理: NA海或西南B
+2026-12-27 17:02:14.629 | ERROR | [大世界-侵蚀1练级] 大世界地图区域识别失败，请确保游戏已进入大世界海域地图界面
+2026-12-27 17:02:14.631 | ERROR | [大世界-侵蚀1练级] OCR识别错误: Unable to find OS globe zone: na海或西南b
+2026-12-27 17:02:14.633 | INFO | [配置] 绑定任务 ['General', 'Alas', 'OpsiGeneral', 'OpsiScheduling', 'RunParams']
+2026-12-27 17:02:14.636 | CRITICAL | [错误] 任务执行发生未处理异常（opsi_scheduling）
+原因：程序抛出了 MapDetectionError，具体原因需要结合下方堆栈定位。
+影响：当前任务无法确认执行结果，调度器将尝试重启恢复。
+建议：查看错误现场中的 log.txt、截图和完整堆栈，确认是否需要更新资源或提交问题。
+异常：MapDetectionError: Unable to find OS globe zone: na海或西南b
+╭───────────────────────────────────────── Traceback (most recent call last) ─────────────────────────────────────────╮
+│ /app/AzurPilot/module/os/map_operation.py:267 in get_current_zone                                                   │
+│                                                                                                                     │
+│   264 │   │   name = self.get_zone_name()                                                                           │
+│   265 │   │   logger.info(f'[大世界-地图操作] 地图名称已处理: {name}')                                              │
+│   266 │   │   try:                                                                                                  │
+│ ❱ 267 │   │   │   self.zone = self.name_to_zone(name)                                                               │
